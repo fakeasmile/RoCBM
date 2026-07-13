@@ -424,7 +424,7 @@ def evaluate(config, timestamp):
     with open(experiment_dir / "config.json", "r", encoding="utf-8") as f:
         saved_config = SimpleNamespace(**json.load(f))
 
-    # 恢复训练时的随机种子设置，确保可复现性
+    # 恢复训练时的随机种子设置 (仅确定性模式时恢复, 非确定性模式保持原生随机)
     if getattr(saved_config, 'use_deterministic', False):
         from utils.seed import set_reproducibility
         set_reproducibility(saved_config)

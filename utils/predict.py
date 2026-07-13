@@ -475,7 +475,7 @@ def evaluate(config, timestamp):
     # 加载模型、分词器和保存的配置 (内部只读取一次 config.json)
     model, tokenizer, saved_config = load_model_from_experiment(experiment_dir, device)
 
-    # 恢复训练时的随机种子设置，确保可复现性
+    # 恢复训练时的随机种子设置 (仅确定性模式时恢复, 非确定性模式保持原生随机)
     if getattr(saved_config, 'use_deterministic', False):
         from utils.seed import set_reproducibility
         set_reproducibility(saved_config)
