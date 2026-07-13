@@ -74,5 +74,5 @@ experiments_*/
 ```
 
 data/
-models/
+models/chinese-roberta-wwm-ext/
 docs/
